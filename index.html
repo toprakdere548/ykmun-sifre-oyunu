@@ -2,17 +2,271 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YKMUN ŞİFRE AVIII</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>YKMUN Şifre Avı</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    @font-face {
+      font-family: "Burtons";
+      src: url("BurtonsNightmare-Regular.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      --lacivert: #010a1c;
+      --lacivert-orta: #03153a;
+      --mavi: #1f4fb4;
+      --mavi-acik: #8fb4ff;
+      --beyaz: #f4f7ff;
+      --soluk: rgba(244, 247, 255, 0.6);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background-color: var(--lacivert);
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 18px 72px;
+      font-family: "Burtons", Georgia, serif;
+      color: var(--beyaz);
+      background: radial-gradient(ellipse at 50% 20%, var(--lacivert-orta) 0%, var(--lacivert) 55%, #000510 100%);
+      background-color: var(--lacivert);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url("stars.png");
+      background-repeat: repeat;
+      background-size: 400px auto;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    header, h1, .alt, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    header img {
+      width: 128px;
+      height: 128px;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 0 16px rgba(143, 180, 255, 0.35));
+    }
+
+    .baslik {
+      margin: 0 0 4px;
+      font-size: 32px;
+      line-height: 1.1;
+      text-align: center;
+      color: var(--beyaz);
+      text-shadow: 0 0 12px rgba(143, 180, 255, 0.45);
+    }
+
+    .alt {
+      margin: 0 0 16px;
+      font-size: 15px;
+      text-align: center;
+      color: var(--mavi-acik);
+      font-style: italic;
+    }
+
+    main {
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 14px 0 6px 4px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      color: var(--mavi-acik);
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 17px;
+      font-family: inherit;
+      color: var(--beyaz);
+      background: rgba(1, 10, 28, 0.85);
+      border: 2px solid var(--mavi);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input::placeholder { color: rgba(244, 247, 255, 0.4); }
+
+    input:focus {
+      border-color: var(--mavi-acik);
+      box-shadow: 0 0 12px rgba(143, 180, 255, 0.35);
+    }
+
+    /* Buton ve süslemeleri saran alan */
+    .gonder-alan {
+      position: relative;
+      margin-top: 20px;
+    }
+
+    button#gonder {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      font-size: 17px;
+      font-family: inherit;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+      color: #dfe8ff;
+      background: linear-gradient(180deg, #25489a, #1b3780);
+      border: 1px solid rgba(143, 180, 255, 0.5);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button#gonder::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+
+    button#gonder:hover,
+    button#gonder:focus-visible {
+      box-shadow: 0 0 16px rgba(143, 180, 255, 0.5), 0 0 30px rgba(143, 180, 255, 0.2);
+    }
+
+    button#gonder:hover::after,
+    button#gonder:focus-visible::after {
+      animation: isik-gecisi 0.9s ease-in-out;
+    }
+
+    @keyframes isik-gecisi {
+      from { left: -75%; }
+      to   { left: 125%; }
+    }
+
+    button#gonder:active { transform: translateY(2px); }
+
+        /* Örümcek ağı: köşesi butona oturur, kenarları maskeyle yumuşar */
+        /* Örümcek ağı: butonun sol üst köşesinde, kırpılarak ve kenarları yumuşayarak */
+    .ag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 110px;
+      height: 110px;
+      opacity: 0.7;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle at 0 0, #000 45%, transparent 85%);
+      mask-image: radial-gradient(circle at 0 0, #000 45%, transparent 85%);
+    }
+
+    /* Cadı şapkası: butonun içinde, sağ alt köşede, düz duruyor */
+    .sapka {
+      position: absolute;
+      right: 18px;
+      bottom: -6px;
+      width: 40px;
+      height: 48px;
+      transform: rotate(35deg);
+      filter: grayscale(0.35) opacity(0.8);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #sonuc {
+      min-height: 48px;
+      margin: 18px 0 0;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--mavi-acik);
+    }
+
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      font-size: 14px;
+      letter-spacing: 1px;
+      color: var(--soluk);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body>
- <h1>YKMUN ŞİFRE AVIII</h1>
-  <input id="isim" placeholder="Adın">
-  <input id="kod" placeholder="Şifre">
-  <button id="gonder">Gönder</button>
-  <p id="sonuc"></p>
+  <header>
+    <img src="icon.png" alt="YKMUN logosu">
+  </header>
+
+  <h1 class="baslik">Şifre Avı</h1>
+  <p class="alt">Gizli kodu bul, adını yaz, kaydını al.</p>
+
+  <main>
+    <label for="isim">İsim Soyisim</label>
+    <input id="isim" placeholder="Adın soyadın" autocomplete="name">
+
+    <label for="kod">Şifre</label>
+    <input id="kod" placeholder="QR'dan otomatik gelir" autocomplete="off">
+
+        <div class="gonder-alan">
+      <button id="gonder">
+        <svg class="ag" viewBox="0 0 100 100" aria-hidden="true">
+          <g fill="none" stroke="rgba(150, 162, 186, 0.6)" stroke-width="1.2" stroke-linecap="round">
+            <path d="M0 0 L96 8 M0 0 L92 34 M0 0 L78 62 M0 0 L58 88 M0 0 L30 100 M0 0 L8 98"/>
+            <path d="M23.9 2 Q22 9 18.8 15 Q16 19 13.2 20.1 Q9 23 6.9 23 Q4 24 2.1 23.9"/>
+            <path d="M45.8 3.8 Q44 11 43.2 15.7 Q40 24 35.9 28.7 Q30 35 25.2 38.4 Q18 42 13.2 44.1 Q8 46 4 45.8"/>
+            <path d="M69.8 5.9 Q67 15 65.8 23.9 Q62 36 54.7 43.7 Q47 52 38.4 58.5 Q28 64 20.1 67 Q12 70 6.1 69.8"/>
+            <path d="M91.7 7.7 Q88 20 86.5 31.5 Q82 46 71.5 57.4 Q62 68 51.1 76.7 Q40 84 26.7 88.2 Q16 91 8 91.7"/>
+          </g>
+        </svg>
+        Gönder
+      </button>
+      <img class="sapka" src="witch_hat.png" alt="">
+    </div>
+
+    <p id="sonuc" role="status"></p>
+  </main>
+
+  <footer>Brought to you by Toprak Dere</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
+</body>
+</html>
 </body>
 </html>
