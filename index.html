@@ -16,12 +16,15 @@
       --lacivert: #010a1c;
       --lacivert-orta: #03153a;
       --mavi: #1f4fb4;
-      --mavi-acik: #8fb4ff;
+      --mavi-acik: #9fc0ff;
       --beyaz: #f4f7ff;
-      --soluk: rgba(244, 247, 255, 0.6);
+      --soluk: rgba(244, 247, 255, 0.65);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      font-family: "Burtons", Georgia, serif;
+    }
 
     html {
       min-height: 100%;
@@ -35,9 +38,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 28px 18px 72px;
-      font-family: "Burtons", Georgia, serif;
+      padding: 32px 20px 90px;
       color: var(--beyaz);
+      letter-spacing: 1.5px;
+      word-spacing: 4px;
       background: radial-gradient(ellipse at 50% 20%, var(--lacivert-orta) 0%, var(--lacivert) 55%, #000510 100%);
       background-color: var(--lacivert);
     }
@@ -61,55 +65,57 @@
 
     header {
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     header img {
-      width: 128px;
-      height: 128px;
+      width: 150px;
+      height: 150px;
       display: block;
       margin: 0 auto;
       filter: drop-shadow(0 0 16px rgba(143, 180, 255, 0.35));
     }
 
     .baslik {
-      margin: 0 0 4px;
-      font-size: 32px;
+      margin: 0 0 8px;
+      font-size: 46px;
+      font-weight: normal;
       line-height: 1.1;
+      letter-spacing: 3px;
       text-align: center;
       color: var(--beyaz);
-      text-shadow: 0 0 12px rgba(143, 180, 255, 0.45);
+      text-shadow: 0 0 14px rgba(143, 180, 255, 0.45);
     }
 
     .alt {
-      margin: 0 0 16px;
-      font-size: 15px;
+      margin: 0 0 26px;
+      font-size: 21px;
+      letter-spacing: 1.5px;
       text-align: center;
       color: var(--mavi-acik);
-      font-style: italic;
     }
 
     main {
       width: 100%;
-      max-width: 340px;
+      max-width: 380px;
       text-align: center;
     }
 
     label {
       display: block;
       text-align: left;
-      margin: 14px 0 6px 4px;
-      font-size: 15px;
-      letter-spacing: 1px;
+      margin: 18px 0 8px 4px;
+      font-size: 22px;
+      letter-spacing: 2px;
       color: var(--mavi-acik);
     }
 
     input {
       display: block;
       width: 100%;
-      padding: 13px 14px;
-      font-size: 17px;
-      font-family: inherit;
+      padding: 15px 16px;
+      font-size: 22px;
+      letter-spacing: 1.5px;
       color: var(--beyaz);
       background: rgba(1, 10, 28, 0.85);
       border: 2px solid var(--mavi);
@@ -117,30 +123,23 @@
       outline: none;
     }
 
-    input::placeholder { color: rgba(244, 247, 255, 0.4); }
+    input::placeholder { color: rgba(244, 247, 255, 0.45); }
 
     input:focus {
       border-color: var(--mavi-acik);
       box-shadow: 0 0 12px rgba(143, 180, 255, 0.35);
     }
 
-    /* Buton ve süslemeleri saran alan */
-    .gonder-alan {
-      position: relative;
-      margin-top: 20px;
-    }
-
-    button#gonder {
+    /* Ortak buton stili: Gönder ve QR aynı görünümü paylaşır */
+    .btn {
       position: relative;
       overflow: hidden;
       display: block;
       width: 100%;
-      min-height: 46px;
-      font-size: 17px;
-      font-family: inherit;
-      font-weight: normal;
-      letter-spacing: 0.5px;
-      color: #dfe8ff;
+      min-height: 58px;
+      font-size: 24px;
+      letter-spacing: 2.5px;
+      color: #eef3ff;
       background: linear-gradient(180deg, #25489a, #1b3780);
       border: 1px solid rgba(143, 180, 255, 0.5);
       border-radius: 12px;
@@ -149,7 +148,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    button#gonder::after {
+    .btn::after {
       content: "";
       position: absolute;
       top: 0;
@@ -161,13 +160,13 @@
       pointer-events: none;
     }
 
-    button#gonder:hover,
-    button#gonder:focus-visible {
+    .btn:hover,
+    .btn:focus-visible {
       box-shadow: 0 0 16px rgba(143, 180, 255, 0.5), 0 0 30px rgba(143, 180, 255, 0.2);
     }
 
-    button#gonder:hover::after,
-    button#gonder:focus-visible::after {
+    .btn:hover::after,
+    .btn:focus-visible::after {
       animation: isik-gecisi 0.9s ease-in-out;
     }
 
@@ -176,10 +175,39 @@
       to   { left: 125%; }
     }
 
-    button#gonder:active { transform: translateY(2px); }
+    .btn:active { transform: translateY(2px); }
 
-        /* Örümcek ağı: köşesi butona oturur, kenarları maskeyle yumuşar */
-        /* Örümcek ağı: butonun sol üst köşesinde, kırpılarak ve kenarları yumuşayarak */
+    .gonder-alan {
+      position: relative;
+      margin-top: 26px;
+    }
+
+    /* QR kare butonu: Gönder'in altında, ortada */
+    .qr-kare {
+      width: 64px;
+      min-height: 64px;
+      margin: 16px auto 0;
+      font-size: 22px;
+      letter-spacing: 1px;
+      padding: 0;
+    }
+
+    #qrAlan {
+      margin-top: 14px;
+      padding: 10px;
+      background: rgba(1, 10, 28, 0.9);
+      border: 2px solid var(--mavi);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    #qrAlan[hidden] { display: none; }
+
+    #qrKutu {
+      width: 100%;
+    }
+
+    /* Örümcek ağı: Gönder'de ve QR'da aynı desen, köşeden yayılır */
     .ag {
       position: absolute;
       left: 0;
@@ -192,10 +220,15 @@
       mask-image: radial-gradient(circle at 0 0, #000 45%, transparent 85%);
     }
 
-    /* Cadı şapkası: butonun içinde, sağ alt köşede, düz duruyor */
+    /* QR karesi küçük olduğu için ağ orantılı olarak küçülür */
+    .qr-kare .ag {
+      width: 58px;
+      height: 58px;
+    }
+
     .sapka {
       position: absolute;
-      right: 18px;
+      right: 6px;
       bottom: -6px;
       width: 40px;
       height: 48px;
@@ -206,10 +239,11 @@
     }
 
     #sonuc {
-      min-height: 48px;
-      margin: 18px 0 0;
-      font-size: 16px;
+      min-height: 56px;
+      margin: 22px 0 0;
+      font-size: 22px;
       line-height: 1.4;
+      letter-spacing: 1.5px;
       color: var(--mavi-acik);
     }
 
@@ -218,12 +252,12 @@
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
       text-align: center;
-      font-size: 14px;
-      letter-spacing: 1px;
+      font-size: 20px;
+      letter-spacing: 2px;
       color: var(--soluk);
-      opacity: 0.5;
+      opacity: 0.6;
       pointer-events: none;
     }
   </style>
@@ -243,8 +277,8 @@
     <label for="kod">Şifre</label>
     <input id="kod" placeholder="QR'dan otomatik gelir" autocomplete="off">
 
-        <div class="gonder-alan">
-      <button id="gonder">
+    <div class="gonder-alan">
+      <button id="gonder" class="btn">
         <svg class="ag" viewBox="0 0 100 100" aria-hidden="true">
           <g fill="none" stroke="rgba(150, 162, 186, 0.6)" stroke-width="1.2" stroke-linecap="round">
             <path d="M0 0 L96 8 M0 0 L92 34 M0 0 L78 62 M0 0 L58 88 M0 0 L30 100 M0 0 L8 98"/>
@@ -259,14 +293,87 @@
       <img class="sapka" src="witch_hat.png" alt="">
     </div>
 
+    <button type="button" id="qrTara" class="btn qr-kare" aria-label="QR Tara">
+      <svg class="ag" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="rgba(150, 162, 186, 0.6)" stroke-width="1.2" stroke-linecap="round">
+          <path d="M0 0 L96 8 M0 0 L92 34 M0 0 L78 62 M0 0 L58 88 M0 0 L30 100 M0 0 L8 98"/>
+          <path d="M23.9 2 Q22 9 18.8 15 Q16 19 13.2 20.1 Q9 23 6.9 23 Q4 24 2.1 23.9"/>
+          <path d="M45.8 3.8 Q44 11 43.2 15.7 Q40 24 35.9 28.7 Q30 35 25.2 38.4 Q18 42 13.2 44.1 Q8 46 4 45.8"/>
+          <path d="M69.8 5.9 Q67 15 65.8 23.9 Q62 36 54.7 43.7 Q47 52 38.4 58.5 Q28 64 20.1 67 Q12 70 6.1 69.8"/>
+          <path d="M91.7 7.7 Q88 20 86.5 31.5 Q82 46 71.5 57.4 Q62 68 51.1 76.7 Q40 84 26.7 88.2 Q16 91 8 91.7"/>
+        </g>
+      </svg>
+      QR
+    </button>
+
+    <div id="qrAlan" hidden>
+      <div id="qrKutu"></div>
+    </div>
+
     <p id="sonuc" role="status"></p>
   </main>
 
   <footer>Brought to you by Toprak Dere</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="app.js"></script>
-</body>
-</html>
+
+  <script>
+    (function () {
+      const qrBtn = document.getElementById('qrTara');
+      const qrAlan = document.getElementById('qrAlan');
+      const kodKutusu = document.getElementById('kod');
+      const sonuc = document.getElementById('sonuc');
+      let tarayici = null;
+
+      // QR içindeki metinden şifreyi çıkarır: URL ise ?kod= parametresini alır
+      function kodCikar(metin) {
+        try {
+          const url = new URL(metin);
+          const kod = url.searchParams.get('kod');
+          if (kod) return kod.trim();
+        } catch (e) {
+          // URL değilse düz metin olarak kullanılır
+        }
+        return metin.trim();
+      }
+
+      async function kamerayiKapat() {
+        if (tarayici) {
+          try { await tarayici.stop(); } catch (e) {}
+          try { tarayici.clear(); } catch (e) {}
+          tarayici = null;
+        }
+        qrAlan.hidden = true;
+      }
+
+      qrBtn.addEventListener('click', async function () {
+        if (tarayici) {
+          await kamerayiKapat();
+          return;
+        }
+
+        qrAlan.hidden = false;
+        tarayici = new Html5Qrcode('qrKutu');
+
+        try {
+          await tarayici.start(
+            { facingMode: 'environment' },
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            async function (metin) {
+              kodKutusu.value = kodCikar(metin);
+              sonuc.textContent = 'QR okundu, şifre dolduruldu.';
+              await kamerayiKapat();
+            },
+            function () {}
+          );
+        } catch (hata) {
+          sonuc.textContent = 'Kamera açılamadı. Tarayıcının kamera iznini kontrol et.';
+          await kamerayiKapat();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
