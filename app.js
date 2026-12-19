@@ -36,3 +36,9 @@ document.getElementById('gonder').onclick = async () => {
 
   sonuc.textContent = metin;
 };
+
+const params = new URLSearchParams(window.location.search);
+const gelenKod = params.get('kod');
+if (gelenKod) {
+  document.getElementById('kod').value = gelenKod;
+}
