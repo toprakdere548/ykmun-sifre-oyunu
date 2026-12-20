@@ -571,6 +571,19 @@
 
       kafalariKur(15);
 
+      // Sayfa açılınca ortak ilerlemeyi veritabanından çeker
+      async function ilerlemeyiYukle() {
+        try {
+          const { data, error } = await db.rpc('ilerleme');
+          if (error || !data) return;
+          kafalariKur(data.toplam);
+          kafalariDoldur(data.bulunan);
+          finaleKontrol(data.bulunan, data.toplam);
+        } catch (e) {}
+      }
+
+      ilerlemeyiYukle();
+
       function kartuGuncelle() {
         const ham = sonuc.textContent || '';
         const m = ham.toLowerCase();
