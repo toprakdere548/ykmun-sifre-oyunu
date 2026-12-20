@@ -1,6 +1,6 @@
 const db = window.supabase.createClient(
   'https://dcirablbhdxpswfwfibg.supabase.co',
-  'sb_publishable_0exM0nZwobK5D5N_-PPO3Q_C9m0uns8' // kendi publishable key'ini buraya yaz
+  'sb_publishable_0exM0nZwobK5D5N_-PPO3Q_C9m0uns8' 
 );
 
 const messages = {
