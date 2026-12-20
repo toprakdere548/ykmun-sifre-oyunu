@@ -39,7 +39,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 32px 20px 90px;
+      padding: 32px 20px 0;
       color: var(--beyaz);
       letter-spacing: 1.5px;
       word-spacing: 4px;
@@ -75,7 +75,7 @@
       opacity: 1;
     }
 
-    header, h1, .alt, main, footer {
+    header, h1, .alt, main {
       position: relative;
       z-index: 1;
     }
@@ -296,7 +296,7 @@
       gap: 20px 12px;
       justify-items: center;
       max-width: 300px;
-      margin: 40px auto 72px;
+      margin: 40px auto 56px;
     }
 
     .kafa {
@@ -384,6 +384,79 @@
       100% { opacity: 1; transform: none; }
     }
 
+    /* Liderlik tablosu */
+    .liderlik {
+      max-width: 380px;
+      margin: 34px auto 0;
+      padding: 18px 20px;
+      background: rgba(1, 10, 28, 0.85);
+      border: 1px solid rgba(143, 180, 255, 0.3);
+      border-radius: 14px;
+    }
+
+    .liderlik h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: normal;
+      text-align: center;
+      color: var(--beyaz);
+      text-shadow: 0 0 12px rgba(143, 180, 255, 0.45);
+    }
+
+    .liderlik ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .liderlik li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 4px;
+      border-bottom: 1px solid rgba(143, 180, 255, 0.15);
+      font-size: 19px;
+      color: var(--mavi-acik);
+    }
+
+    .liderlik li:last-child {
+      border-bottom: none;
+    }
+
+    .liderlik .sira {
+      width: 36px;
+      text-align: left;
+      color: var(--mavi-acik);
+    }
+
+    .liderlik .isim {
+      flex: 1;
+      text-align: left;
+      color: var(--beyaz);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .liderlik .skor {
+      color: #c9ffdc;
+      white-space: nowrap;
+    }
+
+    /* Birinci sırada turuncu ışık */
+    .liderlik li.ilk .sira,
+    .liderlik li.ilk .isim {
+      color: #ffd9a8;
+      text-shadow: 0 0 10px rgba(255, 138, 61, 0.7);
+    }
+
+    .liderlik .bos {
+      text-align: center;
+      font-size: 18px;
+      color: var(--soluk);
+      margin: 0;
+    }
+
     @keyframes kart-gel {
       0% {
         opacity: 0;
@@ -442,18 +515,19 @@
       animation: kart-gel 0.5s ease-out both, titre 0.45s ease-in-out 0.5s;
     }
 
+    /* Footer: sayfanın en altında, akışın içinde. Yazılarla üst üste binmez */
     footer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      width: 100%;
+      padding: 28px 16px 22px;
       text-align: center;
-      font-size: 20px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 18px;
       letter-spacing: 2px;
       color: var(--soluk);
       opacity: 0.6;
-      pointer-events: none;
     }
   </style>
 </head>
@@ -463,7 +537,7 @@
   </header>
 
   <h1 class="baslik">Whats the code?</h1>
-  <p class="alt">Go on, roll the dice.</p>
+  <p class="alt">Scan the code!</p>
 
   <main>
     <label for="isim">Name Surname</label>
@@ -523,6 +597,11 @@
       <span class="finale-baslik">The hunt is over.</span>
       Every relic has been found, seeker. The Halloween Town archive thanks thee.
     </div>
+
+    <section class="liderlik" aria-labelledby="liderlikBaslik">
+      <h2 id="liderlikBaslik">Leaderboard</h2>
+      <ol id="liderlikListe"></ol>
+    </section>
   </main>
 
   <footer>Brought to you by Toprak Dere</footer>
@@ -539,6 +618,7 @@
       const sonuc = document.getElementById('sonuc');
       const kafatalari = document.getElementById('kafatalari');
       const finale = document.getElementById('finale');
+      const liderlikListe = document.getElementById('liderlikListe');
       let tarayici = null;
       let kafaSayisi = 0;
 
@@ -569,6 +649,45 @@
         finale.hidden = !tamam;
       }
 
+      // Liderlik tablosunu veritabanından çeker ve listeler
+      // İsimler textContent ile eklenir, böylece kullanıcı girdisi HTML olarak çalışmaz
+      async function liderlikYukle() {
+        try {
+          const { data, error } = await db.rpc('liderlik');
+          if (error || !Array.isArray(data)) return;
+
+          liderlikListe.textContent = '';
+
+          if (data.length === 0) {
+            const bos = document.createElement('p');
+            bos.className = 'bos';
+            bos.textContent = 'No relics found yet. The hunt begins.';
+            liderlikListe.parentElement.appendChild(bos);
+            return;
+          }
+
+          data.forEach(function (satir, i) {
+            const li = document.createElement('li');
+            if (i === 0) li.classList.add('ilk');
+
+            const sira = document.createElement('span');
+            sira.className = 'sira';
+            sira.textContent = (i + 1) + '.';
+
+            const isim = document.createElement('span');
+            isim.className = 'isim';
+            isim.textContent = satir.isim;
+
+            const skor = document.createElement('span');
+            skor.className = 'skor';
+            skor.textContent = satir.bulunan + ' found';
+
+            li.append(sira, isim, skor);
+            liderlikListe.appendChild(li);
+          });
+        } catch (e) {}
+      }
+
       kafalariKur(15);
 
       // Sayfa açılınca ortak ilerlemeyi veritabanından çeker
@@ -583,6 +702,10 @@
       }
 
       ilerlemeyiYukle();
+      liderlikYukle();
+
+      // Liderlik tablosunu her 30 saniyede bir yeniler
+      setInterval(liderlikYukle, 30000);
 
       function kartuGuncelle() {
         const ham = sonuc.textContent || '';
@@ -601,6 +724,8 @@
 
         if (m.includes('success')) {
           sonuc.classList.add('basarili');
+          // Yeni bulunan şifre varsa liderlik tablosu hemen güncellenir
+          liderlikYukle();
         } else if (
           m.includes('already') || m.includes('someone else') || m.includes('too many')
         ) {
