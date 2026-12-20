@@ -600,6 +600,9 @@
 
     <section class="liderlik" aria-labelledby="liderlikBaslik">
       <h2 id="liderlikBaslik">Leaderboard</h2>
+      <p id="liderlikBos" class="bos" hidden>
+        No relics found yet. The hunt begins.
+      </p>
       <ol id="liderlikListe"></ol>
     </section>
   </main>
@@ -617,6 +620,7 @@
       const kafatalari = document.getElementById('kafatalari');
       const finale = document.getElementById('finale');
       const liderlikListe = document.getElementById('liderlikListe');
+      const liderlikBos = document.getElementById('liderlikBos');
       let tarayici = null;
       let kafaSayisi = 0;
 
@@ -654,15 +658,14 @@
           const { data, error } = await db.rpc('liderlik');
           if (error || !Array.isArray(data)) return;
 
-          liderlikListe.textContent = '';
+          liderlikListe.replaceChildren();
 
           if (data.length === 0) {
-            const bos = document.createElement('p');
-            bos.className = 'bos';
-            bos.textContent = 'No relics found yet. The hunt begins.';
-            liderlikListe.parentElement.appendChild(bos);
+            liderlikBos.hidden = false;
             return;
           }
+
+          liderlikBos.hidden = true;
 
           data.forEach(function (satir, i) {
             const li = document.createElement('li');
